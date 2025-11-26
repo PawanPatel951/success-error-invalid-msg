@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <button type="button" onclick="showBox(successMsg)">success</button>
+        <button type="button" onclick="showBox(errorMsg)">Error</button>
+        <button type="button" onclick="showBox(invalidMsg)">invalid</button>
+    </div>
+    <div id="Box"></div>
+
+    <script>
+
+        let Box = document.getElementById("Box");
+        let successMsg = `<i class="fa-solid fa-check"></i> Successfully submitted  <button type="button" class="close-btn"><i class="fa-solid fa-xmark"></i></button>`;
+        let errorMsg = `<i class="fa-solid fa-xmark"></i>Please fix the error! <button type="button" class="close-btn"><i class="fa-solid fa-xmark"></i></button>`;
+        let invalidMsg = `<i class="fa-solid fa-exclamation"></i>Invalid input, check again  <button type="button" class="close-btn"><i class="fa-solid fa-xmark"></i></button>`;
+
+        function showBox(msg){
+         let toast = document.createElement("div");
+            toast.classList.add('toast');
+            toast.innerHTML = msg;
+            Box.appendChild(toast);
+
+            if(msg.includes('error')){
+                 toast.classList.add('error');
+            }
+            if(msg.includes('Invalid')){
+                 toast.classList.add('invalid');
+                 
+            }
+
+
+           
+
+            setTimeout(()=>{
+                toast.remove();
+            },5000)
+
+            document.querySelector(".close-btn").onclick = () => Box.innerHTML = "";
+
+        }
+    </script>
+</body>
+</html>
